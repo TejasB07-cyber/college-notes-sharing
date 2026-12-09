@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusNotes | College Notes Sharing</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="logo">CN</div><p class="eyebrow">STUDY SMARTER TOGETHER</p>
+      <h1>Welcome to CampusNotes</h1><p class="muted">Sign in with your student details.</p>
+      <label>Student name</label><input name="name" required placeholder="Enter your name">
+      <label>Student ID</label><input name="studentId" required placeholder="Enter your student ID">
+      <button class="primary full">Enter workspace →</button>
+      <p class="tiny">Share notes. Learn together.</p>
+    </form>
+  </div>
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo small">CN</div>CampusNotes</div>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+      <button class="nav" data-page="library">▤ &nbsp; Notes library</button>
+      <button class="nav" data-page="upload">＋ &nbsp; Upload notes</button>
+      <div class="profile"><div class="avatar" id="avatar">S</div><div><b id="profileName">Student</b><small id="profileId"></small></div></div>
+      <button id="logout" class="logout">↪ Log out</button>
+    </aside>
+    <section class="main">
+      <header><div><p class="eyebrow">STUDENT WORKSPACE</p><h2 id="pageTitle">Dashboard</h2></div><span id="helloUser"></span></header>
+      <section id="dashboardPage" class="page">
+        <div class="hero"><p class="eyebrow light">YOUR LEARNING COMMUNITY</p><h1>Welcome, <span id="welcomeName"></span>!</h1><p>Find useful study material or share what you've learned.</p><button class="light-btn" data-page="upload">Share your notes →</button></div>
+        <div class="stats"><article><span>Total notes</span><b id="totalNotes">0</b><small>Shared by students</small></article><article><span>Subjects</span><b id="totalSubjects">0</b><small>Available to explore</small></article><article><span>Your uploads</span><b id="myUploads">0</b><small>Notes you shared</small></article></div>
+        <div class="section-title"><div><h3>Recently shared</h3><p class="muted">Latest notes added to the library.</p></div><button class="link" data-page="library">View all →</button></div>
+        <div id="recentNotes" class="cards"></div>
+      </section>
+      <section id="libraryPage" class="page hidden">
+        <div class="section-title"><div><h3>Notes library</h3><p class="muted">Browse notes shared by classmates.</p></div><button class="primary" data-page="upload">＋ Upload notes</button></div>
+        <input id="search" class="search" placeholder="Search subject, topic or student..."><div id="allNotes" class="cards"></div>
+      </section>
+      <section id="uploadPage" class="page hidden">
+        <div class="panel"><h3>Share your notes</h3><p class="muted">Help your classmates learn by sharing your material.</p>
+          <form id="uploadForm"><label>Subject</label><input name="subject" required placeholder="e.g. Data Structures">
+          <label>Topic</label><input name="topic" required placeholder="e.g. Stack and Queue">
+          <label>Notes content</label><textarea name="content" rows="9" required placeholder="Write or paste your notes here..."></textarea>
+          <button class="primary">Publish notes →</button></form>
+        </div>
+      </section>
+    </section>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button id="close" class="close">×</button><p class="eyebrow">SHARED STUDY MATERIAL</p><h2 id="modalTitle"></h2><p id="modalMeta" class="muted"></p><pre id="modalContent"></pre><button id="download" class="primary">Download notes (.txt) ↓</button></div></div>
+  <div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>

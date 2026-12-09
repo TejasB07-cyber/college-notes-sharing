@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: college-notes-sharing
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: JDBC_DATABASE_URL
+        sync: false
